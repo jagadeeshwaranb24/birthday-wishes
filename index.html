@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love 💜</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background: radial-gradient(circle at top,#5f0a87,#a4508b,#2c003e);
+  overflow:hidden;
+  color:white;
+}
+
+/* First Page */
+.section{
+  min-height:100vh;
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+h1{
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(2.2rem,6vw,4rem);
+  opacity:0;
+  transform:scale(0.8);
+  animation:zoomFade 2s forwards;
+}
+
+p{
+  margin-top:20px;
+  max-width:90%;
+  font-size:clamp(1rem,3.5vw,1.2rem);
+  opacity:0;
+  animation:fadeUp 2.5s forwards;
+}
+
+button{
+  margin-top:30px;
+  padding:12px 28px;
+  border:none;
+  border-radius:40px;
+  background:linear-gradient(45deg,#ff9a9e,#fad0c4);
+  color:#4b0082;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.4s;
+  font-size:clamp(0.9rem,3vw,1rem);
+}
+
+button:hover{
+  transform:scale(1.12);
+}
+
+@keyframes zoomFade{
+  to{opacity:1;transform:scale(1);} 
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(50px);} 
+  to{opacity:1;transform:translateY(0);} 
+}
+
+/* Floating Hearts */
+.heart{
+  position:absolute;
+  width:14px;height:14px;
+  background:#ff4d6d;
+  transform:rotate(45deg);
+  animation:float 6s linear infinite;
+}
+.heart::before,.heart::after{
+  content:"";position:absolute;width:14px;height:14px;background:#ff4d6d;border-radius:50%;
+}
+.heart::before{top:-7px;} 
+.heart::after{left:-7px;}
+
+@keyframes float{
+  0%{transform:translateY(100vh) rotate(45deg);opacity:1}
+  100%{transform:translateY(-10vh) rotate(45deg);opacity:0}
+}
+
+/* Page 2 */
+.page2{
+  position:absolute;
+  top:100%;
+  width:100%;
+  min-height:100vh;
+  padding:20px;
+  background:linear-gradient(135deg,#2c003e,#6a0dad);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  transition:1s ease;
+}
+
+.page2.show{top:0;}
+
+.glow{
+  font-size:clamp(2rem,6vw,3rem);
+  animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+  from{text-shadow:0 0 10px #fff,0 0 20px #a4508b;}
+  to{text-shadow:0 0 20px #ff4d6d,0 0 40px #ff4d6d;}
+}
+
+.typewriter{
+  margin-top:20px;
+  font-size:clamp(1rem,3.5vw,1.2rem);
+  border-right:2px solid white;
+  white-space:normal;
+  max-width:90%;
+}
+
+/* Photo Gallery */
+.photo-gallery{
+  margin-top:40px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+  gap:15px;
+  width:90%;
+  max-width:700px;
+}
+
+.card{
+  height:150px;
+  border-radius:15px;
+  background:rgba(255,255,255,0.1);
+  backdrop-filter:blur(10px);
+  overflow:hidden;
+  transition:0.4s;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.card:hover{
+  transform:scale(1.08) rotate(1deg);
+}
+
+.card img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* Responsive tweaks */
+@media (max-width:480px){
+  button{padding:10px 22px;}
+}
+
+@media (min-width:768px){
+  p{max-width:600px;}
+  .typewriter{max-width:600px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- First Page -->
+<div class="section">
+  <h1>Happy Birthday My love 💜</h1>
+  <p>You are not just my love… you are my entire world 🌍✨</p>
+  <button onclick="nextPage()">Open Your Surprise 🎁</button>
+</div>
+
+<!-- Second Page -->
+<div class="page2" id="page2">
+  <div class="glow">I Love You 💖</div>
+  <div class="typewriter" id="type"></div>
+
+  <!-- Photo Cards -->
+  <div class="photo-gallery">
+    <div class="card"><img src="photo1.jpeg" alt="photo1"></div>
+    <div class="card"><img src="photo2.jpeg" alt="photo2"></div>
+    <div class="card"><img src="photo3.jpeg" alt="photo3"></div>
+    <div class="card"><img src="photo4.jpeg" alt="photo4"></div>
+    <div class="card"><img src="photo5.jpeg" alt="photo5"></div>
+    <div class="card"><img src="photo6.jpeg" alt="photo6"></div>
+  </div>
+</div>
+
+<script>
+function nextPage(){
+  document.getElementById('page2').classList.add('show');
+  typeEffect();
+}
+
+// Typewriter
+const text = "Every second with you feels like heaven. I promise to make you smile forever 💫";
+let i = 0;
+
+function typeEffect(){
+  if(i < text.length){
+    document.getElementById("type").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeEffect,35);
+  }
+}
+
+// Floating hearts
+setInterval(()=>{
+  const heart=document.createElement('div');
+  heart.classList.add('heart');
+  heart.style.left=Math.random()*100+'vw';
+  heart.style.animationDuration=(Math.random()*3+3)+'s';
+  document.body.appendChild(heart);
+
+  setTimeout(()=>heart.remove(),6000);
+},250);
+</script>
+
+</body>
+</html>
